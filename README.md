@@ -26,6 +26,8 @@
   <a href="#wapliss-plugins">Other assistants</a>
 </p>
 
+> **Main repository:** [proteuscrypto/wapliss](https://github.com/proteuscrypto/wapliss): every assistant, the full tool list, plans and FAQ. Also listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.proteuscrypto/wapliss) as `io.github.proteuscrypto/wapliss`.
+
 ---
 
 ## What is Wapliss?
