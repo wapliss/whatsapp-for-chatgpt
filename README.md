@@ -13,18 +13,20 @@
   <img src="https://img.shields.io/badge/license-MIT-25D366" alt="License: MIT" />
   <img src="https://img.shields.io/badge/MCP-2026--07--28%20%7C%202025--11--25-128C7E" alt="MCP" />
   <img src="https://img.shields.io/badge/ChatGPT-plugin-128C7E" alt="ChatGPT" />
-  <img src="https://img.shields.io/badge/version-1.0.1-25D366" alt="Version" />
+  <img src="https://img.shields.io/badge/version-1.1.0-25D366" alt="Version" />
   <img src="https://img.shields.io/badge/OpenAI%20review-in%20review-f59e0b" alt="Status" />
 </p>
 
 <p align="center">
   <a href="https://wapliss.com/">Website</a> ·
-  <a href="https://wapliss.com/integrations#chatgpt">ChatGPT guide</a> ·
-  <a href="https://wapliss.com/integraciones#chatgpt">Guía en español</a> ·
+  <a href="https://wapliss.com/chatgpt">ChatGPT guide</a> ·
   <a href="#example-prompts">Examples</a> ·
   <a href="#faq">FAQ</a> ·
   <a href="#wapliss-plugins">Other assistants</a>
 </p>
+
+> **📘 Step-by-step guide:** [WhatsApp + ChatGPT](https://wapliss.com/chatgpt?utm_source=github&utm_medium=readme&utm_campaign=wapliss-for-chatgpt)  
+> **More:** [Pricing (free plan)](https://wapliss.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=wapliss-for-chatgpt) · [Security & privacy](https://wapliss.com/security?utm_source=github&utm_medium=readme&utm_campaign=wapliss-for-chatgpt) · [All assistants](https://wapliss.com/whatsapp-mcp?utm_source=github&utm_medium=readme&utm_campaign=wapliss-for-chatgpt)
 
 > **Main repository:** [wapliss/wapliss](https://github.com/wapliss/wapliss): every assistant, the full tool list, plans and FAQ. Also listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.wapliss/wapliss) as `io.github.wapliss/wapliss`.
 
@@ -46,7 +48,7 @@ server; it stores no account data, messages or credentials.
 
 | Surface | How | Status |
 | --- | --- | --- |
-| ChatGPT plugin directory | **Plugins → Wapliss WhatsApp → Connect** | In review by OpenAI (1.0.1) |
+| ChatGPT plugin directory | **Plugins → Wapliss WhatsApp → Connect** | In review by OpenAI (1.0.2) |
 | ChatGPT web (any plan) | **Add custom MCP server** with `https://wapliss.com/mcp` and OAuth | Works today |
 | ChatGPT desktop | Plugin installed from this package | Works |
 
@@ -80,20 +82,67 @@ Tips: name the chat or group as it appears in WhatsApp, or use the number with
 country code. The assistant shows you the recipient and the text before
 sending when anything is ambiguous.
 
-## What it can do (16 tools)
+## What it can do (22 tools)
 
 | Area | Tools | What they do |
 | --- | --- | --- |
 | Chats and groups | `get_chats`, `get_chat_history`, `get_message` | List and search your conversations, read a chat or group in order, get one message |
 | Latest activity | `get_last_incoming_messages`, `get_last_outgoing_messages` | What you received or sent recently, across all chats |
 | Groups | `get_group` | Name, description, admins and participants |
-| Send | `send_text_message`, `send_image`, `send_document`, `send_audio`, `send_video`, `send_location`, `send_contact`, `send_poll`, `forward_messages` | Text, files by public URL, locations, contact cards, polls and forwards |
+| Send | `send_text_message`, `send_image`, `send_document`, `send_audio`, `send_video`, `send_location`, `send_contact`, `send_poll`, `forward_messages` | Text, files by public URL or base64, locations, contact cards, polls and forwards |
+| Reply and manage | `reply_message`, `send_reaction`, `edit_message`, `delete_message`, `mark_read`, `set_typing` | Quote a message, react, edit your own text (15 minutes), delete your own message for everyone, mark as read, show typing |
 | Account | `get_account_status` | Plan, linked number, daily usage and quota |
 
 Every tool declares MCP annotations (`readOnlyHint`, `destructiveHint`,
-`idempotentHint`, `openWorldHint`). Send tools are marked destructive, so the
-assistant asks for confirmation. A successful send means the message was
-**queued** (with a `queue_id`), not yet delivered.
+`idempotentHint`, `openWorldHint`). Tools that send or delete messages are marked
+destructive, so the assistant can ask for confirmation. Results carry a `status`:
+`sent` (it left your WhatsApp), `failed`, or `queued` while WhatsApp has not
+confirmed it yet.
+
+### Voice notes, photos and files
+
+- **Voice notes become text.** Incoming voice notes (up to 10 minutes each) are
+  transcribed when they arrive, so the assistant can read what people said.
+- **Photos are described.** Incoming photos get a short description and their
+  visible text (faces are never identified). `get_message` can also return
+  the full image (10 full files per week on Free, included on Pro), so assistants that can see images read it directly.
+- **Send any file.** Images, documents, audio and video can be sent from a public
+  URL or as a base64 `data:` URL (up to 16 MB). Files sent this way are deleted
+  from Wapliss after one hour.
+- **Works with automations too.** The same account offers a REST API and webhooks
+  with a personal API key, for apps and tools such as n8n, Make or Bubble.
+
+## What's new
+
+| When | Update |
+| --- | --- |
+| Dec 2026 | **More on the Free plan** (from December 27): you choose your 3 chats, with 30 days of history, 200 assistant reads per day and 10 full files per week. |
+| Dec 2026 | **Six more tools:** reply, react, edit, delete, mark as read and typing. |
+| Nov 2026 | **Photos for your assistant:** automatic descriptions on every plan, and the full image when the assistant needs it. Files can also be sent as base64. |
+| Nov 2026 | **Voice notes as text** for every linked number. |
+| Nov 2026 | **Reconnect alerts:** if WhatsApp closes your linked session, you get an email with a one-time link to scan a new QR code, no sign-in needed. |
+| Nov 2026 | **REST API and webhooks** with personal API keys, using the same send queue as MCP. |
+| Nov 2026 | **MCP 2026-07-28** support (2025-11-25 still supported). |
+
+## Plans
+
+| | Free | Pro |
+| --- | --- | --- |
+| Price | US$ 0, no credit card | US$ 7 per month or US$ 70 per year |
+| WhatsApp numbers | 1 | 1 included; extra numbers US$ 5 per month or US$ 50 per year each |
+| Chats the assistant can read | 3, chosen by you | All |
+| Message history | Last 30 days | Full |
+| Assistant reads per day | 200 | No daily cap (120 calls per minute) |
+| Messages sent per day | 100, to up to 3 contacts | 2,000 per number |
+| New contacts per number | — | 30 per hour, 100 per day |
+| Voice-note transcripts | 100 per day | 500 per day |
+| Photo descriptions | 5 per day | 300 per day |
+| Photo, document and voice-note files | 10 full files per week | Included, with the full image for the assistant |
+
+A new contact is a person who has never written to that number. The cap protects your
+number from WhatsApp blocks; replies, existing chats and groups are not counted.
+
+Details and upgrades: [wapliss.com/pricing](https://wapliss.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=wapliss-for-chatgpt).
 
 ## How it works
 
@@ -119,13 +168,18 @@ ChatGPT --OAuth 2.1 (PKCE S256, dynamic client registration)--> https://wapliss.
 - **Confirmation before sending.** Ambiguous recipients or texts are confirmed
   first; bulk or unsolicited messaging is not allowed.
 - **Revocable at any time** from the Wapliss dashboard.
-- **Limits:** daily plan quota and 60 MCP calls per minute per user.
+- **Limits:** daily plan quota and 120 MCP calls per minute per user.
 - [Privacy policy](https://wapliss.com/privacy-policy) ·
   [Terms of service](https://wapliss.com/terms-of-service)
 
 ## FAQ
 
-**Is it free?** Yes, there is a free plan to start, with no credit card.
+**Is it free?** Yes. The Free plan costs nothing and needs no credit card: 1 number, 3 chats you choose, the last 30 days and 200 assistant reads per day. Pro (US$ 7 per month) opens all chats, full history and files. See [Plans](#plans).
+
+**Which server URL should I use?** `https://wapliss.com/mcp/v1` is the recommended URL for new
+MCP clients (fixed English tool definitions). `https://wapliss.com/mcp` is the same server, with the same 22
+tools and the same OAuth sign-in; it stays available for connectors that already use it, such as the Claude
+and ChatGPT plugins.
 
 **Does it use the official WhatsApp Business Platform?** No. Wapliss links
 your number as a WhatsApp linked device, like WhatsApp Web, so it works with
@@ -153,7 +207,9 @@ plan, including Free.
 | `account_awaiting_qr` / `instance_not_connected` | No phone is linked to this Wapliss account | Link it at [wapliss.com/app/connect](https://wapliss.com/app/connect) |
 | `account_disconnected` | WhatsApp closed the linked session | Scan the QR code again |
 | `quota_exceeded` | Daily message quota reached | Wait for the reset or upgrade the plan |
-| Rate limit (`-32300` / HTTP 429) | More than 60 calls in a minute | Wait the seconds indicated |
+| `plan_limit` | A Free plan limit was reached (daily reads, a chat outside your 3, or messages older than 30 days) | Wait for the daily reset, or upgrade to Pro |
+| `new_contact_limit` | Too many people who never wrote to this number were messaged (30 per hour, 100 per day) | Wait the time indicated, then continue |
+| Rate limit (`-32300` / HTTP 429) | More than 120 calls in a minute | Wait the seconds indicated |
 | `chat_not_found` | No chat matches the name or number | Search with another name or the full number with country code |
 
 ## Package layout
@@ -181,18 +237,25 @@ MCP server); listing, asset or skill changes need a version bump in
 ## Wapliss plugins
 
 Wapliss works the same way in every assistant: one account, one linked phone,
-the same 16 tools.
+the same 22 tools, voice-note transcripts and photo descriptions.
 
-| Assistant | Where it works | Format | Get it |
-| --- | --- | --- | --- |
-| Claude | Claude.ai, Claude Desktop, Claude Code | Custom connector / Claude plugin | [github.com/wapliss/whatsapp-for-claude](https://github.com/wapliss/whatsapp-for-claude) |
-| **ChatGPT** | ChatGPT web and desktop | ChatGPT plugin (Agent Plugins) / custom MCP connector | this repository |
-| Gemini | Gemini app, Gemini CLI, Antigravity | Connected app, Gemini CLI extension, Antigravity plugin | [github.com/wapliss/whatsapp-for-gemini](https://github.com/wapliss/whatsapp-for-gemini) |
-| DeepSeek | DeepSeek Harness (dsh) | dsh bundle | [github.com/wapliss/whatsapp-for-deepseek](https://github.com/wapliss/whatsapp-for-deepseek) |
-| GitHub Copilot | VS Code, Copilot CLI, Copilot app | Agent Plugins 1.0 | [github.com/wapliss/whatsapp-for-copilot](https://github.com/wapliss/whatsapp-for-copilot) |
-| Grok | Grok Build, grok.com connectors, xAI API | Grok Build plugin / custom MCP connector | [github.com/wapliss/whatsapp-for-grok](https://github.com/wapliss/whatsapp-for-grok) |
-| Microsoft 365 Copilot | Microsoft 365 Copilot (work accounts), Teams, Outlook | Declarative agent with a remote MCP action | [github.com/wapliss/whatsapp-for-m365-copilot](https://github.com/wapliss/whatsapp-for-m365-copilot) |
-| Any MCP client | Clients with remote MCP (Streamable HTTP) | OAuth 2.1, or a personal API key | [wapliss.com/integrations#mcp](https://wapliss.com/integrations#mcp) |
+| Assistant | Where it works | Format | Get it | Guide |
+| --- | --- | --- | --- | --- |
+| Claude | Claude.ai, Claude Desktop, Claude Code | Custom connector / Claude plugin | [github.com/wapliss/whatsapp-for-claude](https://github.com/wapliss/whatsapp-for-claude) | [Guide](https://wapliss.com/claude) |
+| **ChatGPT** | ChatGPT web and desktop | ChatGPT plugin (Agent Plugins) / custom MCP connector | this repository | [Guide](https://wapliss.com/chatgpt) |
+| Gemini | Gemini app, Gemini CLI, Antigravity | Connected app, Gemini CLI extension, Antigravity plugin | [github.com/wapliss/whatsapp-for-gemini](https://github.com/wapliss/whatsapp-for-gemini) | [Guide](https://wapliss.com/gemini) |
+| DeepSeek | DeepSeek Harness (dsh) | dsh bundle | [github.com/wapliss/whatsapp-for-deepseek](https://github.com/wapliss/whatsapp-for-deepseek) | [Guide](https://wapliss.com/deepseek) |
+| GitHub Copilot | VS Code, Copilot CLI, Copilot app | Agent Plugins 1.0 | [github.com/wapliss/whatsapp-for-copilot](https://github.com/wapliss/whatsapp-for-copilot) | [Guide](https://wapliss.com/copilot) |
+| Grok | Grok Build, grok.com connectors, xAI API | Grok Build plugin / custom MCP connector | [github.com/wapliss/whatsapp-for-grok](https://github.com/wapliss/whatsapp-for-grok) | [Guide](https://wapliss.com/grok) |
+| Perplexity | Perplexity web, desktop and mobile, Perplexity Computer | Custom plugin / custom remote connector | [github.com/wapliss/whatsapp-for-perplexity](https://github.com/wapliss/whatsapp-for-perplexity) | [Guide](https://wapliss.com/perplexity) |
+| Microsoft 365 Copilot | Microsoft 365 Copilot (work accounts), Teams, Outlook | Declarative agent with a remote MCP action | [github.com/wapliss/whatsapp-for-m365-copilot](https://github.com/wapliss/whatsapp-for-m365-copilot) | [Guide](https://wapliss.com/whatsapp-mcp) |
+| Muse | Meta Muse, Muse Code | Custom connector | [github.com/wapliss/whatsapp-for-muse](https://github.com/wapliss/whatsapp-for-muse) | [Guide](https://wapliss.com/muse) |
+| Codex | Codex CLI and editor extension | Remote MCP server | `codex mcp add wapliss --url https://wapliss.com/mcp` | [Guide](https://wapliss.com/codex) |
+| Any MCP client | Clients with remote MCP (Streamable HTTP) | OAuth 2.1, or a personal API key | [wapliss.com/whatsapp-mcp](https://wapliss.com/whatsapp-mcp) | [Guide](https://wapliss.com/whatsapp-mcp) |
+
+Instructions in Chinese: [Qwen Code](https://github.com/wapliss/whatsapp-for-qwen),
+[Kimi Code](https://github.com/wapliss/whatsapp-for-kimi), [TRAE](https://github.com/wapliss/whatsapp-for-trae),
+[CodeBuddy](https://github.com/wapliss/whatsapp-for-codebuddy) and [Cherry Studio](https://github.com/wapliss/whatsapp-for-cherry-studio).
 
 ## Credits and support
 
@@ -201,26 +264,8 @@ the same 16 tools.
   [Wapliss](https://wapliss.com/). NetDigitalTech builds web, mobile and AI
   applications. Albuquerque, New Mexico, USA · commerce@netdigitaltech.com
 - Support: [open an issue](https://github.com/wapliss/whatsapp-for-chatgpt/issues) in this repository.
-- Integration guides: [English](https://wapliss.com/integrations#chatgpt) ·
-  [Español](https://wapliss.com/integraciones#chatgpt)
+- Integration guide: [wapliss.com/chatgpt](https://wapliss.com/chatgpt)
 
-## Español
-
-**Wapliss WhatsApp para ChatGPT**: conecta tu propio WhatsApp a
-ChatGPT con el servidor MCP de Wapliss. Lee y resume chats y grupos y
-envía mensajes, archivos, ubicaciones y encuestas, siempre con tu confirmación.
-
-Cómo empezar: crea tu cuenta gratis en wapliss.com, vincula tu teléfono en
-[wapliss.com/app/connect](https://wapliss.com/app/connect) y en ChatGPT abre
-**Complementos → Wapliss WhatsApp → Conectar**. Mientras el directorio está
-en revisión, usa **Agregar servidor MCP personalizado** con
-`https://wapliss.com/mcp` y OAuth (funciona en el plan gratuito).
-
-Ejemplos: *"Muéstrame mis últimos mensajes de WhatsApp"*, *"Resume lo que se
-habló hoy en el grupo de la familia"*, *"Envía 'Llego en 10 minutos' a
-+54 9 11 5555 0100"*. Creado y mantenido por **[NetDigitalTech LLC](https://netdigitaltech.com/)**,
-la empresa creadora y dueña de [Wapliss](https://wapliss.com/). Guía completa:
-[wapliss.com/integraciones#chatgpt](https://wapliss.com/integraciones#chatgpt).
 
 ## Trademarks and license
 
