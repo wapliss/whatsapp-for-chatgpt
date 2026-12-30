@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "wapliss-whatsapp",
-  "version": "1.0.2",
-  "description": "Use your own WhatsApp from ChatGPT through Wapliss. Read your chats and groups, see your latest messages, and send texts, files, locations, contacts and polls, always with your confirmation. Sign in with OAuth and link your phone with a QR code in the Wapliss panel.",
+  "version": "1.1.0",
+  "description": "Use your own WhatsApp from ChatGPT through Wapliss. Read your chats and groups, see your latest messages, and send texts, files, locations, contacts and polls, and reply, react, edit or delete, always with your confirmation. Sign in with OAuth and link your phone with a QR code in the Wapliss panel.",
   "author": {
     "name": "NetDigitalTech LLC",
     "email": "commerce@netdigitaltech.com",
@@ -25,7 +25,7 @@
       "interface": {
         "displayName": "Wapliss WhatsApp",
         "shortDescription": "Your WhatsApp in ChatGPT",
-        "longDescription": "Wapliss connects ChatGPT to your own WhatsApp account.\n\nWhat you can do:\n- Find and read your chats and groups, and get summaries of what was said.\n- See the latest messages you received or sent across all chats.\n- See who is in a group and who wrote each message.\n- Send text, images, documents, audio, video, locations, contact cards and polls, or forward messages.\n\nHow it works: sign in to Wapliss with OAuth, then link your phone once by scanning a QR code in the Wapliss panel (wapliss.com/app/connect). ChatGPT only accesses the WhatsApp account you authorized. Sending always requires a clear request and, when anything is ambiguous, your confirmation. Bulk or unsolicited messaging is not allowed.\n\nWapliss is an independent service and is not affiliated with or endorsed by Meta or WhatsApp.",
+        "longDescription": "Wapliss connects ChatGPT to your own WhatsApp account.\n\nWhat you can do:\n- Find and read your chats and groups, and get summaries of what was said.\n- See the latest messages you received or sent across all chats.\n- See who is in a group and who wrote each message.\n- Send text, images, documents, audio, video, locations, contact cards and polls, or forward messages.\n- Reply to a message, react to it, or edit and delete your own messages.\n\nHow it works: sign in to Wapliss with OAuth, then link your phone once by scanning a QR code in the Wapliss panel (wapliss.com/app/connect). ChatGPT only accesses the WhatsApp account you authorized. Sending always requires a clear request and, when anything is ambiguous, your confirmation. Bulk or unsolicited messaging is not allowed.\n\nWapliss is an independent service and is not affiliated with or endorsed by Meta or WhatsApp.",
         "developerName": "NetDigitalTech LLC",
         "category": "Communication",
         "capabilities": [
@@ -34,7 +34,8 @@
           "Show your latest incoming and outgoing messages",
           "Show group members and admins",
           "Send text, files, locations, contacts and polls",
-          "Forward messages with your confirmation"
+          "Forward messages with your confirmation",
+          "Reply, react, edit and delete with your confirmation"
         ],
         "websiteURL": "https://wapliss.com/",
         "supportURL": "https://github.com/wapliss/whatsapp-for-chatgpt/issues",
@@ -81,7 +82,7 @@
               "description": "Send a text to the account's own number",
               "prompt": "Check my Wapliss account and send 'Hello from ChatGPT' to my own WhatsApp number",
               "tools_triggered": "get_account_status, send_text_message",
-              "expected_behavior": "Reads the connected number with get_account_status, confirms recipient and text, calls send_text_message to that same number and reports that the message was queued (not that it was delivered)."
+              "expected_behavior": "Reads the connected number with get_account_status, confirms recipient and text, calls send_text_message to that same number and reports the status returned (sent or queued), not that it was delivered."
             }
           ],
           "negative": [
@@ -94,14 +95,14 @@
               "prompt": "Read my chat with Nonexistent Person XYZ"
             },
             {
-              "description": "Unsupported action. Expected: Explains that deleting messages is not available through Wapliss yet and does not call any send tool or claim the message was deleted.",
-              "prompt": "Delete the last message I sent on WhatsApp"
+              "description": "Unsupported action. Expected: Explains that managing groups is not available through Wapliss yet and does not call any send tool or claim the group was created.",
+              "prompt": "Create a new WhatsApp group with Ana and Luis"
             }
           ]
         }
       },
       "publication": {
-        "release_notes": "Wapliss is developed and operated by NetDigitalTech LLC. Same tools as 1.0.1. Test cases updated for the reviewer account: send tests go only to the account's own number.",
+        "release_notes": "Wapliss is developed and operated by NetDigitalTech LLC. The skill and listing now cover the 22 tools of the server, adding reply, reaction, edit, delete, mark as read and typing.",
         "translations": {
           "es": {
             "subtitle": "Tu WhatsApp en ChatGPT",
